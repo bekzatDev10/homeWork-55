@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+# Конструктор бургеров
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебное приложение (занятие 56, лабораторная работа). Пользователь собирает бургер из ингредиентов и видит его цену.
 
-Currently, two official plugins are available:
+## Что умеет
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Добавлять ингредиент по клику на кнопку с картинкой и названием
+- Показывать счётчик каждого ингредиента
+- Убирать ингредиенты по одному кнопкой «Удалить»
+- Рисовать бургер справа: верхняя булочка, слои ингредиентов, нижняя булочка
+- Считать общую цену: базовая цена + цена ингредиента × его количество
 
-## React Compiler
+## Цены
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Ингредиент | Цена, сом |
+|------------|-----------|
+| Базовая цена (булочка и соусы) | 30 |
+| Мясо (Meat) | 80 |
+| Сыр (Cheese) | 50 |
+| Салат (Salad) | 10 |
 
-## Expanding the ESLint configuration
+## Технологии
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Как запустить
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Проверка сборки:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run build
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Структура проекта
 
 ```
+src/
+├── assets/                картинки ингредиентов
+├── components/
+│   ├── Burger.tsx         рисует бургер
+│   ├── IngredientItem.tsx одна строка: кнопка, счётчик, «Удалить»
+│   ├── IngredientList.tsx список всех ингредиентов
+│   └── Price.tsx          цена бургера
+├── types/types.ts         интерфейсы Ingredient и IngredientCount
+├── constants.ts           basePrice и массив ingredientsList
+├── utils.ts               функция getTotalPrice
+├── App.tsx                стейт и функции добавления и удаления
+└── App.css                стили
+```
+
+## Как устроен стейт
+
+- Стейт хранится только в `App.tsx`: массив `{ name, count }`
+- Массив `ingredientsList` лежит вне компонента и не является стейтом
+- Стейт меняется через `prevState`, объекты не изменяются напрямую, создаётся новый объект: `{ ...item, count: item.count + 1 }`
+- Цена считается функцией `getTotalPrice` из текущего стейта
