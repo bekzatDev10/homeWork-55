@@ -1,12 +1,12 @@
-import meatImage from './assets/meat.PNG';
-import cheeseImage from './assets/cheese.PNG';
-import saladImage from './assets/salad.PNG';
-import tomatoImage from './assets/tomato.PNG';
+import meatImage from './assets/meat.png';
+import cheeseImage from './assets/cheese.png';
+import saladImage from './assets/salad.png';
 import type { Ingredient } from './types/types';
 
-export const Ingredients: Ingredient[] = [
+export const basePrice = 30;
+
+export const ingredientsList: Ingredient[] = [
     { name: 'Meat', price: 80, image: meatImage },
     { name: 'Cheese', price: 50, image: cheeseImage },
     { name: 'Salad', price: 10, image: saladImage },
-    { name: 'Tomato', price: 20, image: tomatoImage },
 ];
