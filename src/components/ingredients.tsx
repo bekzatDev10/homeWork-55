@@ -1,11 +1,21 @@
+import type { Ingredient } from '../types/types';
 
+interface Props {
+    ingredient: Ingredient;
+    count: number;
+    onAdd: () => void;
+    onRemove: () => void;
+}
 
-const Ingredients = () => {
-    return (
-        <div className="ingredients">
+const IngredientItem = ({ ingredient, count, onAdd, onRemove }: Props) => (
+    <div className="IngredientItem">
+        <button onClick={onAdd}>
+            <img src={ingredient.image} alt={ingredient.name} width={40} />
+            {ingredient.name}
+        </button>
+        <span>x{count}</span>
+        <button onClick={onRemove} disabled={count === 0}>Удалить</button>
+    </div>
+);
 
-        </div>
-    );
-};
-
-export default Ingredients;
+export default IngredientItem;
