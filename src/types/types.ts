@@ -4,7 +4,6 @@ export interface Ingredient {
     image: string;
 
 }
-
 export interface IngredientCount {
     name: string;
     count: number;
