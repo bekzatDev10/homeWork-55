@@ -4,19 +4,15 @@ import type { IngredientCount } from '../types/types';
 interface Props {
     ingredients: IngredientCount[];
 }
+
 const Burger = ({ ingredients }: Props) => {
-    const layers = ingredients.reduce<ReactNode[]>((acc, item) => {
+    const layers: ReactNode[] = [];
+
+    ingredients.forEach((item) => {
         for (let i = 0; i < item.count; i++) {
-            acc.push(
-                <div
-                    key={`${item.name}
-                    -${i}`}
-                    className={item.name}>
-                </div>
-            );
+            layers.push(<div key={`${item.name}-${i}`} className={item.name}></div>);
         }
-        return acc;
-    }, []);
+    });
 
     return (
         <div className="burger">
